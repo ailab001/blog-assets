@@ -9,7 +9,7 @@
   "use strict";
 
   var DATA_URLS = [
-    "https://raw.githubusercontent.com/ailab001/blog-assets/main/data/lotto.json",
+    "https://raw.githubusercontent.com/ailab001/blog-assets/refs/heads/main/data/lotto.json",
     "https://raw.githubusercontent.com/visionary153/lotto-api/main/results/all.json",
   ];
   var PICKS_KEY = "mc-lotto-picks-v1";

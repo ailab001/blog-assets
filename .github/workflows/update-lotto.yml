@@ -2,8 +2,9 @@ name: Update lotto data
 
 on:
   schedule:
-    - cron: "0 0 * * 0"   # 매주 일요일 09:00 KST (토요일 추첨 후)
-    - cron: "0 0 * * 1"   # 월요일 09:00 KST 재시도 (원본 데이터가 늦게 올라온 경우)
+    - cron: "17 0 * * 0"  # 일요일 09:17 KST (토요일 추첨 후, 정각 혼잡 피함)
+    - cron: "17 6 * * 0"  # 일요일 15:17 KST 재시도 (예약 실행이 밀리거나 빠진 경우)
+    - cron: "17 0 * * 1"  # 월요일 09:17 KST 재시도 (원본 데이터가 늦게 올라온 경우)
   workflow_dispatch:       # Actions 탭에서 수동 실행
 
 permissions:

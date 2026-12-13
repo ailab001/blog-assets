@@ -227,7 +227,42 @@
   }
   function dot(date) { return String(date).replace(/-/g, "."); }
 
+  // ---------- 광고 ----------
+
+  var AD_CLIENT = "ca-pub-9587104108678673";
+
+  /**
+   * <div class="ad-slot" data-ad-slot="1234567890"> 안에 AdSense 디스플레이 광고를 넣는다.
+   * 광고 단위 번호가 비어 있으면 아무것도 하지 않는다(자리는 :empty로 숨겨짐).
+   * 광고가 채워지지 않으면(승인 전 등) 자리를 숨긴다.
+   */
+  function mountAds(root) {
+    if (!document.getElementById("mc-ad-style")) {
+      var st = document.createElement("style");
+      st.id = "mc-ad-style";
+      st.textContent = '.ad-slot:has(ins[data-ad-status="unfilled"]){display:none}' +
+        ".ad-slot{text-align:center;min-height:0}";
+      document.head.appendChild(st);
+    }
+    var slots = root.querySelectorAll(".ad-slot[data-ad-slot]");
+    for (var i = 0; i < slots.length; i++) {
+      var box = slots[i];
+      var id = (box.getAttribute("data-ad-slot") || "").trim();
+      if (!/^\d+$/.test(id) || box.querySelector("ins.adsbygoogle")) continue;
+      var ins = document.createElement("ins");
+      ins.className = "adsbygoogle";
+      ins.style.display = "block";
+      ins.setAttribute("data-ad-client", AD_CLIENT);
+      ins.setAttribute("data-ad-slot", id);
+      ins.setAttribute("data-ad-format", "auto");
+      ins.setAttribute("data-full-width-responsive", "true");
+      box.appendChild(ins);
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* 광고 차단 등 */ }
+    }
+  }
+
   function mount(root) {
+    mountAds(root);
     var $ = function (s) { return root.querySelector(s); };
     var history = null;
     var status = $("[data-status]");
